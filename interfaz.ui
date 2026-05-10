@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>943</width>
+    <height>660</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ========================================= */
+/* TIPOGRAFÍA FORZADA                        */
+/* ========================================= */
+* {
+    font-family: &quot;Segoe UI&quot;, &quot;Roboto&quot;, &quot;Helvetica&quot;, Arial, sans-serif;
+}
+
+/* Forzar específicamente a los textos normales a cambiar de fuente */
+QLabel {
+    font-family: &quot;Segoe UI&quot;, &quot;Roboto&quot;, &quot;Helvetica&quot;, Arial, sans-serif;
+    font-size: 14px;
+    color: #2C3E50; /* Un gris muy oscuro y elegante */
+}
+
+/* 1. Fondo del menú lateral */
+#menu_lateral {
+    background-color: #1E1E2F; /* Azul oscuro elegante */
+}
+
+/* 2. Textos y forma de los botones del menú */
+#menu_lateral QPushButton {
+    color: white;
+    background-color: transparent;
+    border: none;
+    padding: 12px 20px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 3. Efecto al pasar el ratón sobre los botones */
+#menu_lateral QPushButton:hover {
+    background-color: #2A2A40; /* Se aclara un poquito */
+    border-left: 4px solid #4A90E2; /* Rayita azul a la izquierda */
+}
+
+/* 4. Fondo de tu área de trabajo (para que no sea gris feo) */
+QMainWindow {
+    background-color: #F4F6F9;
+}
+
+/* ========================================= */
+/* ESTILOS PARA EL ÁREA DE TRABAJO           */
+/* ========================================= */
+
+/* 1. Cajas de texto (Buscadores y Formulario) */
+QLineEdit {
+    border: 1px solid #D0D4DC;
+    border-radius: 6px; /* Esto hace las esquinas redonditas */
+    padding: 6px 10px;
+    background-color: white;
+    font-size: 14px;
+    color: #333333;
+}
+
+/* Efecto cuando le das clic a la caja para escribir */
+QLineEdit:focus {
+    border: 2px solid #4A90E2; 
+}
+
+/* 2. Botones de acción (Guardar, Nuevo, etc.) */
+/* Nota: Como no le pusimos #menu_lateral, esto afecta al resto de los botones */
+QPushButton {
+    background-color: #4A90E2; /* Color azul EduControl */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Efecto al pasar el ratón por los botones azules */
+QPushButton:hover {
+    background-color: #357ABD;
+}
+
+/* Efecto al darle clic al botón */
+QPushButton:pressed {
+    background-color: #285A8F;
+}
+
+/* ========================================= */
+/* ESTILOS PARA LAS TABLAS                   */
+/* ========================================= */
+
+/* Diseño general de la tabla */
+QTableWidget {
+    background-color: white;
+    border: 1px solid #D0D4DC;
+    border-radius: 6px;
+    gridline-color: #E5E8EB; /* Líneas divisorias muy suaves */
+    font-size: 13px;
+    color: #333333;
+}
+
+/* La cabecera (Los títulos de las columnas) */
+QHeaderView::section {
+    background-color: #F8F9FA;
+    color: #555555;
+    font-weight: bold;
+    padding: 8px;
+    border: none;
+    border-bottom: 2px solid #D0D4DC; /* Línea que separa los títulos de los datos */
+}
+
+/* Efecto al hacer clic en una fila (Selección) */
+QTableWidget::item:selected {
+    background-color: #E3F2FD; /* Un azul clarito muy profesional */
+    color: #333333;
+}
+
+/* ========================================= */
+/* BOTONES DE LEYENDA (AVANCE RETICULAR)     */
+/* ========================================= */
+
+/* Aprobada: Verde */
+#btn_aprobada {
+    background-color: #2ECC71; 
+}
+#btn_aprobada:hover {
+    background-color: #27AE60; 
+}
+
+/* En curso: Amarillo/Naranja */
+#btn_en_curso {
+    background-color: #F1C40F;
+    color: #333333; /* Texto oscuro para que contraste bien */
+}
+#btn_en_curso:hover {
+    background-color: #F39C12;
+}
+
+/* Por cursar: Gris neutral */
+#btn_por_cursar {
+    background-color: #95A5A6;
+}
+#btn_por_cursar:hover {
+    background-color: #7F8C8D;
+}
+
+/* Reprobada: Rojo */
+#btn_reprobada {
+    background-color: #E74C3C;
+}
+#btn_reprobada:hover {
+    background-color: #C0392B;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout_8">
+    <item>
+     <widget class="QWidget" name="menu_lateral" native="true">
+      <property name="minimumSize">
+       <size>
+        <width>250</width>
+        <height>0</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QPushButton" name="btn_alumnos">
+         <property name="text">
+          <string>Alumnos</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_avance">
+         <property name="text">
+          <string>Avance Reticular</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_kardex">
+         <property name="text">
+          <string>Kardex</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>482</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="pagina_avance">
+       <layout class="QVBoxLayout" name="verticalLayout_7">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_4">
+          <item>
+           <widget class="QLabel" name="label_2">
+            <property name="text">
+             <string>Victor Uriel Diaz Maganda</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_2">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="txt_buscar_avance">
+            <property name="placeholderText">
+             <string>Buscar alumno...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_agregar_materia">
+            <property name="text">
+             <string>+ Agregar materia</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout">
+          <item>
+           <widget class="QLabel" name="label_8">
+            <property name="text">
+             <string>Leyenda:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_aprobada">
+            <property name="text">
+             <string>Aprobada</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_en_curso">
+            <property name="text">
+             <string>En curso</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_por_cursar">
+            <property name="text">
+             <string>Por cursar</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_reprobada">
+            <property name="text">
+             <string>Reprobada</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_3">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_progreso_avance">
+            <property name="text">
+             <string>Avance: 0/48 materias</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_5">
+          <item>
+           <widget class="QTableWidget" name="tabla_avance"/>
+          </item>
+          <item>
+           <widget class="QWidget" name="panel_materia" native="true">
+            <layout class="QVBoxLayout" name="verticalLayout_5">
+             <item>
+              <widget class="QLabel" name="label_3">
+               <property name="text">
+                <string>Registrar materia</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_11">
+               <property name="text">
+                <string>Nombre de la materia:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="txt_nombre_materia"/>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_12">
+               <property name="text">
+                <string>Semestre:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="txt_semestre_materia"/>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_13">
+               <property name="text">
+                <string>Créditos:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="txt_creditos_materia"/>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_14">
+               <property name="text">
+                <string>Calificación:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="txt_calificacion_materia"/>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_guardar_materia">
+               <property name="text">
+                <string>Guardar materia</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="verticalSpacer_3">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pagina_alumnos">
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_2">
+          <item>
+           <widget class="QLabel" name="label">
+            <property name="text">
+             <string>Alumnos registrados</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="txt_buscar">
+            <property name="placeholderText">
+             <string>Buscar por nº de control...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_nuevo_alumno">
+            <property name="text">
+             <string>+ Nuevo alumno</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_3">
+          <item>
+           <widget class="QTableWidget" name="tabla_alumnos"/>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="panel_registro">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="title">
+             <string>Registrar alumno</string>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_4">
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_3">
+               <item>
+                <widget class="QLabel" name="label_4">
+                 <property name="text">
+                  <string>Número de control:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="txt_num_control"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_5">
+                 <property name="text">
+                  <string>Nombre(s):</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="txt_nombres"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_6">
+                 <property name="text">
+                  <string>Apellidos:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="txt_apellidos"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_7">
+                 <property name="text">
+                  <string>Carrera:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="txt_carrera"/>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btn_guardar_alumno">
+                 <property name="text">
+                  <string>Guardar alumno</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <spacer name="verticalSpacer_2">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pagina_kardex">
+       <layout class="QVBoxLayout" name="verticalLayout_6">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_6">
+          <item>
+           <widget class="QLabel" name="label_10">
+            <property name="text">
+             <string>Kárdex Académico - Nombre del alumno</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_4">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="txt_buscar_kardex">
+            <property name="placeholderText">
+             <string>Buscar alumno...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_imprimir">
+            <property name="text">
+             <string>Imprimir</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_pdf">
+            <property name="text">
+             <string>PDF</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_7">
+          <item>
+           <widget class="QLabel" name="lbl_promedio">
+            <property name="text">
+             <string>Promedio general: 8.81</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_creditos">
+            <property name="text">
+             <string>Créditos cursados: 65 / 190</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_aprobadas">
+            <property name="text">
+             <string>Materias aprobadas: 13</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_reprobadas">
+            <property name="text">
+             <string>Materias reprobadas: 1</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_5">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tabla_kardex"/>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>943</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

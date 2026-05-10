@@ -1,0 +1,17 @@
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Entornos virtuales (por si usas uno después)
+venv/
+env/
+.venv/
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+
+# Futuros ejecutables
+*.exe
+build/
+dist/
