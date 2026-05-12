@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>943</width>
+    <width>915</width>
     <height>660</height>
    </rect>
   </property>
@@ -214,7 +214,7 @@ QTableWidget::item:selected {
     <item>
      <widget class="QStackedWidget" name="stackedWidget">
       <property name="currentIndex">
-       <number>0</number>
+       <number>2</number>
       </property>
       <widget class="QWidget" name="pagina_avance">
        <layout class="QVBoxLayout" name="verticalLayout_7">
@@ -455,6 +455,32 @@ QTableWidget::item:selected {
             </property>
             <layout class="QVBoxLayout" name="verticalLayout_4">
              <item>
+              <widget class="QLabel" name="lbl_foto_alumno">
+               <property name="minimumSize">
+                <size>
+                 <width>120</width>
+                 <height>120</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">border: 2px dashed #bdc3c7; background-color: #ecf0f1;</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="scaledContents">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_seleccionar_foto">
+               <property name="text">
+                <string>Seleccionar foto</string>
+               </property>
+              </widget>
+             </item>
+             <item>
               <layout class="QVBoxLayout" name="verticalLayout_3">
                <item>
                 <widget class="QLabel" name="label_4">
@@ -618,7 +644,32 @@ QTableWidget::item:selected {
          </layout>
         </item>
         <item>
-         <widget class="QTableWidget" name="tabla_kardex"/>
+         <widget class="QTableWidget" name="tabla_kardex">
+          <attribute name="horizontalHeaderCascadingSectionResizes">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="horizontalHeaderStretchLastSection">
+           <bool>true</bool>
+          </attribute>
+          <column>
+           <property name="text">
+            <string>Materia</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Calificación</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Estatus</string>
+           </property>
+          </column>
+         </widget>
         </item>
        </layout>
       </widget>
@@ -631,7 +682,7 @@ QTableWidget::item:selected {
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>943</width>
+     <width>915</width>
      <height>22</height>
     </rect>
    </property>
