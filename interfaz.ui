@@ -485,16 +485,6 @@ QTableWidget::item:selected {
                <item>
                 <widget class="QLabel" name="label_4">
                  <property name="text">
-                  <string>Número de control:</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLineEdit" name="txt_num_control"/>
-               </item>
-               <item>
-                <widget class="QLabel" name="label_5">
-                 <property name="text">
                   <string>Nombre(s):</string>
                  </property>
                 </widget>
@@ -503,14 +493,24 @@ QTableWidget::item:selected {
                 <widget class="QLineEdit" name="txt_nombres"/>
                </item>
                <item>
-                <widget class="QLabel" name="label_6">
+                <widget class="QLabel" name="label_5">
                  <property name="text">
-                  <string>Apellidos:</string>
+                  <string>Apellido paterno:</string>
                  </property>
                 </widget>
                </item>
                <item>
-                <widget class="QLineEdit" name="txt_apellidos"/>
+                <widget class="QLineEdit" name="txt_apellido_paterno"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_6">
+                 <property name="text">
+                  <string>Apellido materno:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="txt_apellido_materno"/>
                </item>
                <item>
                 <widget class="QLabel" name="label_7">
@@ -551,12 +551,12 @@ QTableWidget::item:selected {
         </item>
        </layout>
       </widget>
-      <widget class="QWidget" name="pagina_kardex">
+      <widget class="QWidget" name="pagina_kardex_detalle">
        <layout class="QVBoxLayout" name="verticalLayout_6">
         <item>
          <layout class="QHBoxLayout" name="horizontalLayout_6">
           <item>
-           <widget class="QLabel" name="label_10">
+           <widget class="QLabel" name="lbl_titulo_kardex">
             <property name="text">
              <string>Kárdex Académico - Nombre del alumno</string>
             </property>
@@ -576,23 +576,16 @@ QTableWidget::item:selected {
            </spacer>
           </item>
           <item>
-           <widget class="QLineEdit" name="txt_buscar_kardex">
-            <property name="placeholderText">
-             <string>Buscar alumno...</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="btn_imprimir">
-            <property name="text">
-             <string>Imprimir</string>
-            </property>
-           </widget>
-          </item>
-          <item>
            <widget class="QPushButton" name="btn_pdf">
             <property name="text">
              <string>PDF</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_regresar">
+            <property name="text">
+             <string>⬅ Regresar</string>
             </property>
            </widget>
           </item>
@@ -667,6 +660,63 @@ QTableWidget::item:selected {
           <column>
            <property name="text">
             <string>Estatus</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pagina_seleccion_kardex">
+       <layout class="QVBoxLayout" name="verticalLayout_8">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_9">
+          <item>
+           <widget class="QLabel" name="label_9">
+            <property name="text">
+             <string>Seleccionar alumno para Kárdex</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_6">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="txt_buscar_seleccion_kardex">
+            <property name="placeholderText">
+             <string>Buscar alumno...</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tabla_seleccion_kardex">
+          <attribute name="horizontalHeaderStretchLastSection">
+           <bool>true</bool>
+          </attribute>
+          <column>
+           <property name="text">
+            <string>No. Control</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Nombre Completo</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Carrera</string>
            </property>
           </column>
          </widget>

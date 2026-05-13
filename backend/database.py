@@ -37,11 +37,12 @@ class ConexionDB:
             print("🔒 Conexión cerrada")
 
     # ==========================================
-    # MÉTODOS PARA ALUMNOS (Ejemplos)
+    # MÉTODOS PARA ALUMNOS
     # ==========================================
-    def registrar_alumno(self, num_control, nombres, apellidos, carrera, ruta_foto):
+    def registrar_alumno(self, nombres, apellido_paterno, apellido_materno, carrera, ruta_foto):
         """
         Guarda un nuevo alumno en la base de datos.
+        El número de control se genera automáticamente en MySQL.
         Devuelve True si tuvo éxito, False si falló.
         """
         if not self.conectar():
@@ -49,10 +50,10 @@ class ConexionDB:
 
         try:
             cursor = self.conexion.cursor()
-            # Esta es la consulta SQL que tu compañero debe ajustar
-            sql = """INSERT INTO alumnos (num_control, nombres, apellidos, carrera, foto) 
+            # Consulta SQL actualizada: sin num_control y con apellidos separados
+            sql = """INSERT INTO alumnos (nombres, apellido_paterno, apellido_materno, carrera, foto) 
                      VALUES (%s, %s, %s, %s, %s)"""
-            valores = (num_control, nombres, apellidos, carrera, ruta_foto)
+            valores = (nombres, apellido_paterno, apellido_materno, carrera, ruta_foto)
             
             cursor.execute(sql, valores)
             self.conexion.commit() # Confirma el guardado
