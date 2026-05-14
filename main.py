@@ -333,5 +333,5 @@ class VentanaPrincipal(QMainWindow):
 if __name__ == '__main__':
     app = QApplication(sys.argv)
     mi_ventana = VentanaPrincipal()
-    mi_ventana.show()
+    mi_ventana.showMaximized()
     sys.exit(app.exec())
